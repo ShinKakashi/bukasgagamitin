@@ -49,7 +49,52 @@ class _ReelsScreenState extends State<ReelsScreen> {
             // Video Player
             VideoPost(videoUrl: reel['url']!),
             
-            // Overlay Content
+            // BOTTOM RIGHT: Avatar + Icons in COLUMN (vertical) - Avatar + Heart + Comment + Save + Share
+            Positioned(
+              bottom: 80,
+              right: 16,
+              child: Column(
+                children: [
+                  // Avatar with red + circle (centered on avatar)
+                  Center(
+                    child: Stack(
+                      children: [
+                        CircleAvatar(
+                          radius: 20,
+                          backgroundImage: NetworkImage(reel['avatar']!),
+                        ),
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: const BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.add,
+                              color: Colors.white,
+                              size: 12,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  _buildActionButton(Icons.favorite, '1.2M'),
+                  const SizedBox(height: 16),
+                  _buildActionButton(Icons.message, '234'),
+                  const SizedBox(height: 16),
+                  _buildActionButton(Icons.bookmark, '12.5K'),
+                  const SizedBox(height: 16),
+                  _buildShareButton(Icons.reply, '8.2K'),
+                ],
+              ),
+            ),
+
+            // BOTTOM: Description with username
             Positioned(
               bottom: 0,
               left: 0,
@@ -66,92 +111,45 @@ class _ReelsScreenState extends State<ReelsScreen> {
                     ],
                   ),
                 ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // User info and description
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    // Username in description area
+                    Text(
+                      '@${reel['username']}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      reel['description']!,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    // Music indicator
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.black45,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Row(
-                            children: [
-                              CircleAvatar(
-                                radius: 18,
-                                backgroundImage: NetworkImage(reel['avatar']!),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                '@${reel['username']}',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: Colors.white24,
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: const Text(
-                                  'Follow',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
+                          Icon(Icons.music_note, color: Colors.white, size: 16),
+                          SizedBox(width: 4),
                           Text(
-                            reel['description']!,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                            ),
+                            'Original Sound',
+                            style: TextStyle(color: Colors.white, fontSize: 12),
                           ),
                         ],
                       ),
-                    ),
-                    // Action buttons
-                    Column(
-                      children: [
-                        _buildActionButton(Icons.favorite, '1.2M'),
-                        const SizedBox(height: 16),
-                        _buildActionButton(Icons.comment, '234'),
-                        const SizedBox(height: 16),
-                        _buildActionButton(Icons.send, 'Share'),
-                        const SizedBox(height: 16),
-                        _buildActionButton(Icons.bookmark_border, 'Save'),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            
-            // Music indicator
-            Positioned(
-              bottom: 100,
-              left: 16,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.black45,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.music_note, color: Colors.white, size: 16),
-                    SizedBox(width: 4),
-                    Text(
-                      'Original Sound',
-                      style: TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ],
                 ),
@@ -163,10 +161,63 @@ class _ReelsScreenState extends State<ReelsScreen> {
     );
   }
 
+  Widget _buildIconButton(IconData icon, String label) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: Colors.white, size: 24),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildActionButton(IconData icon, String label) {
     return Column(
       children: [
         Icon(icon, color: Colors.white, size: 28),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTopActionButton(IconData icon, String label) {
+    return Column(
+      children: [
+        Icon(icon, color: Colors.white, size: 28),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildShareButton(IconData icon, String label) {
+    return Column(
+      children: [
+        Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()..scale(-1.0, 1.0),
+          child: Icon(icon, color: Colors.white, size: 28),
+        ),
         const SizedBox(height: 2),
         Text(
           label,

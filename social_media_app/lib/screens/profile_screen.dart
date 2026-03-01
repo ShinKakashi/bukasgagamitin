@@ -9,10 +9,11 @@ class ProfileScreen extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircleAvatar(
+          CircleAvatar(
             radius: 50,
+            backgroundImage: const NetworkImage('https://picsum.photos/id/64/200'),
             backgroundColor: Colors.blueAccent,
-            child: Icon(
+            child: const Icon(
               Icons.person,
               size: 60,
               color: Colors.white,
